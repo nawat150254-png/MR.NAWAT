@@ -25,15 +25,42 @@
         nav .links a { color: var(--text-main); text-decoration: none; margin-left: 10px; }
         nav .links a:hover { color: var(--accent-blue); }
 
-        .container { max-width: 480px; margin: 0 auto; padding: 20px 16px; }
+        .container { max-width: 480px; margin: 0 auto; padding: 0 16px 20px; }
         
-        /* Header & Clock */
-        .header { text-align: center; margin-bottom: 24px; }
-        .badge { display: inline-block; background: rgba(56, 189, 248, 0.1); border: 1px solid var(--accent-blue); color: var(--accent-blue); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
-        .header h1 { font-size: 30px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; }
-        .header p { color: var(--text-muted); font-size: 13px; margin-bottom: 16px; }
+        /* Header & Cover Background */
+        .header-wrapper {
+            position: relative;
+            margin: 0 -16px 24px;
+            padding: 28px 16px 20px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .header-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://i.postimg.cc/0jbQMN50/5D5D08C9-7773-4856-A547-EB1ED0F0B5AA.png');
+            background-size: cover;
+            background-position: center;
+            filter: blur(5px) brightness(0.45);
+            transform: scale(1.08);
+            z-index: 0;
+        }
+        .header-fade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(7,11,20,0.2) 0%, rgba(7,11,20,0.85) 85%, #070b14 100%);
+            z-index: 1;
+        }
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); border: 1px solid var(--accent-blue); color: var(--accent-blue); padding: 4px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 12px; }
+        .header-content h1 { font-size: 30px; font-weight: 700; letter-spacing: 1px; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+        .header-content p { color: #e2e8f0; font-size: 13px; margin-bottom: 16px; }
         
-        .clock-box { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; padding: 16px; }
+        .clock-box { background: rgba(14, 21, 37, 0.85); backdrop-filter: blur(8px); border: 1px solid var(--border-card); border-radius: 14px; padding: 16px; }
         .clock-box .label { font-size: 12px; color: var(--accent-blue); }
         .clock-box .time { font-size: 32px; font-weight: 700; letter-spacing: 2px; margin: 4px 0; }
         .clock-box .date { font-size: 13px; color: var(--text-muted); }
@@ -87,14 +114,19 @@
 </nav>
 
 <div class="container">
-    <div class="header">
-        <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
-        <h1>🔥 NAWAT 🔥</h1>
-        <p>กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
-        <div class="clock-box">
-            <div class="label">เวลาปัจจุบัน</div>
-            <div class="time" id="clock">00:00:00</div>
-            <div class="date" id="date">กำลังโหลดวันที่...</div>
+    <!-- ส่วนหัวเว็บพร้อมรูปปกพื้นหลัง -->
+    <div class="header-wrapper">
+        <div class="header-bg"></div>
+        <div class="header-fade"></div>
+        <div class="header-content">
+            <div class="badge">⚡ OFFICIAL MIDDLEMAN</div>
+            <h1>🔥 NAWAT 🔥</h1>
+            <p>กลางเกมมาตรฐาน กฎชัดเจน โอนไว ตรวจสอบได้</p>
+            <div class="clock-box">
+                <div class="label">เวลาปัจจุบัน</div>
+                <div class="time" id="clock">00:00:00</div>
+                <div class="date" id="date">กำลังโหลดวันที่...</div>
+            </div>
         </div>
     </div>
 
@@ -150,23 +182,3 @@
         <div class="rule-item">✅ ห้ามแก้ไขข้อความถ้าแก้แล้วไม่นับ ต้องเขียนใหม่</div>
         <div class="rule-item">✅ จะเพิ่มอะไร จะแบนไร บอกให้ชัดเจน</div>
         <div class="rule-item">✅ 1เกมค้านได้สูงสุด3ครั้ง เท่านั้น‼️</div>
-        <div class="rule-item">✅ ไม่รับค้านมโน ไม่รับค้านตัวย่อ เต็มเท่านั้น‼️</div>
-        <div class="rule-item">✅ ไม่รับกฎเหลี่ยม ไม่รับกฎข้อความเล็ก</div>
-        <div class="rule-item">✅ ดึงคนไม่ครบหรือเกินก่อนเล่นถ้าไม่ตั้งสปอนปลับแพ้</div>
-        <div class="rule-item">✅ ค้านละเช็คไม่ได้❌</div>
-        <div class="rule-item">✅ 7วินต้องย้อนครบ ย้อนล่าสุดไม่ได้ยกเว้น เกมรีสกอ/เกมทบถ้าไม่ปักย้อนครบได้แค่เกมล่าสุด</div>
-        <div class="rule-item">✅ สกิลปล่อยว่างไม่หัก</div>
-        <div class="rule-item">✅ ไม่นับแบนหมก แบนเวล</div>
-        <div class="rule-item">✅ ไม่นับกฎทิ้งพก ถือแต่ไม่ยิงไม่มีดาเมจไม่หัก</div>
-        <div class="rule-item">✅ สร้างผิดไม่หัก</div>
-        <div class="rule-item">✅ ย้อนทีนับ<br>🍒 ย้อนติดประวัติเฟส<br>🍒 ย้อนติดสลิป<br>🍒 ย้อนติดแชท<br>🍒 อัดช็อตยิง<br>🍒 อัดคลิปปัดเกมเข้าเพสโตและอัดช็อตยิง</div>
-    </div>
-
-    <div class="warning-box" style="text-align: left;">
-        <strong>กฎห้าม 📌</strong><br>
-        ห้ามส่งรูป/คลิป18+ทำผิดกฎหัก5
-    </div>
-    <div class="warning-box" style="margin-top: 8px;">
-        👈 ค่ากลางหัก5วินทุกกรณี 👉
-    </div>
-    <div class="grid-2">
